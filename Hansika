@@ -231,4 +231,224 @@ h1 span{color:var(--pink)}.sub{color:#79716d;font-size:15px;line-height:1.7;max-
   <p class="cake-kicker">Cake time ✨</p>
   <h1>Make the <span>first cut</span></h1>
   <p class="cake-instruction">Swipe down across the cake, top to bottom.</p>
-  <div class="cake-stage">
+  <div class="cake-stage"><div class="cake-plate"></div>
+    <div class="cake" id="birthdayCake" aria-label="Swipe down on the cake to cut it">
+      <div class="candles"><i class="candle"></i><i class="candle"></i><i class="candle"></i></div>
+      <div class="tier top"><div class="icing"></div><div class="cake-decoration">🍒 ✦ 🍒</div></div>
+      <div class="tier mid"><div class="icing"></div></div>
+      <div class="tier bottom"><div class="icing"></div></div>
+      <div class="cut-line"></div>
+    </div>
+  </div>
+  <p class="cake-hint" id="cakeHint">Touch the cake and swipe down to make the first cut ♡</p>
+  <p class="cake-result" id="cakeResult">Yay! Make a wish, birthday girl! 🎂</p>
+  <button class="btn back" onclick="backToBirthday()">Back</button>
+</section>
+
+
+<section class="page wish-page" id="page6">
+  <div class="spark a">✧</div><div class="spark b">✦</div><div class="spark c">♡</div><div class="spark d">✧</div>
+  <div class="wish-art">
+    <div class="wish-bear">🧸</div>
+    <div class="wish-cake">🎂</div>
+  </div>
+  <div class="wish-stars">✦ ✧ ✦</div>
+  <h1 class="wish-title">Close your eyes...</h1>
+  <p class="wish-subtitle">Make a little wish for the year ahead.</p>
+  <button class="btn wish-button" id="wishButton" onclick="makeBirthdayWish()">I made my wish ✨</button>
+  <p class="wish-reveal" id="wishReveal">May this year bring you countless reasons to smile, beautiful little surprises, and everything your heart is hoping for. ♡</p>
+  <button class="btn back" onclick="backToCake()">Back</button>
+</section>
+
+
+<section class="page memories-page" id="page7">
+  <div class="spark a">✧</div><div class="spark b">✦</div><div class="spark c">♡</div><div class="spark d">✧</div>
+  <p class="bday-kicker">A little trip down memory lane</p>
+  <h1 class="memories-title">Some moments are worth keeping forever.</h1>
+  <p class="memories-subtitle">Here's to all the laughs, chaos, late-night talks and little moments. ♡</p>
+  <div class="polaroid-grid">
+    <div class="polaroid"><span class="tape"></span><div class="polaroid-art">🧸 🐰 🌼</div><p class="polaroid-caption">that sunny picnic</p></div>
+    <div class="polaroid"><span class="tape"></span><div class="polaroid-art">🧸 🐰 🌙</div><p class="polaroid-caption">counting stars</p></div>
+    <div class="polaroid"><span class="tape"></span><div class="polaroid-art">🧸 🐰 🎀</div><p class="polaroid-caption">the great baking day</p></div>
+    <div class="polaroid"><span class="tape"></span><div class="polaroid-art">🧸 🐰 🎡</div><p class="polaroid-caption">on top of the world</p></div>
+  </div>
+  <div class="memory-heart">❤️</div>
+  <button class="btn bday-btn" onclick="showMemoryNote()">Read your little note ♡</button>
+  <p id="memoryNote" class="wish-reveal" style="display:none">Some of the best memories are made in the simplest moments. Here's to many more laughs, silly conversations and happy days ahead. ♡</p>
+  <button class="btn back" onclick="backToWish()">Back</button>
+</section>
+
+
+<section class="page letter-page" id="page8">
+  <div class="spark a">✧</div><div class="spark b">✦</div><div class="spark c">♡</div><div class="spark d">✧</div>
+  <p class="letter-top">A little something, from me to you</p>
+  <h1 class="letter-heading">For you, <span>Hansika</span> ♡</h1>
+  <div class="letter-paper">
+    <p>Happy birthday, you wonderful human.</p>
+    <p>I wanted to make you something that felt a little like you — warm, a bit silly, and full of tiny surprises. So here's a small corner of the internet, made just for today.</p>
+    <p>Thank you for the laughs, the random conversations, and all those little moments that probably seemed ordinary at the time. Somehow, they're the kind of things that stay with you.</p>
+    <p>Life has its way of changing the rhythm of things. Some days don't sound quite like they used to, but that doesn't make the good parts any less special. Every now and then, a familiar little thing brings back a memory and leaves a quiet smile.</p>
+    <p>I hope this year brings you slow mornings, loud laughs, good news you've been waiting for, and at least one perfect slice of cake. Whatever you're wishing for, I hope it finds its way to you.</p>
+    <p>And most importantly, I hope you always have reasons to feel happy, appreciated, and proud of yourself.</p>
+    <p class="letter-sign">Happy birthday. Today is all yours. ♡</p>
+  </div>
+  <p class="letter-last">Made with a little care, and lots of good wishes ✨</p>
+  <button class="btn bday-btn" onclick="showPage9()">One last little thing ♡</button>
+<button class="btn back" onclick="backToMemories()">Back</button>
+</section>
+
+
+<section class="page final-page" id="page9">
+  <div class="spark a">✧</div><div class="spark b">✦</div><div class="spark c">♡</div><div class="spark d">✧</div>
+  <div class="final-bear">🧸🎈</div>
+  <h1 class="final-title">Happy Birthday,<br><span>Hansika!</span> 🎂</h1>
+  <p class="final-subtitle">May this year bring you countless little reasons to smile.</p>
+  <p class="final-sign">— with love, someone who wishes you well ♡</p>
+  <button class="final-replay" onclick="replayBirthday()">Replay the surprise ↻</button>
+</section>
+
+</main>
+<script>
+function openSurprise(){
+ const flap=document.getElementById('flap');flap.style.transform='rotateX(180deg)';
+ setTimeout(()=>{document.getElementById('page1').classList.remove('active');document.getElementById('page2').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});},650);
+}
+function backHome(){document.getElementById('page2').classList.remove('active');document.getElementById('page1').classList.add('active');document.getElementById('flap').style.transform='';}
+
+function showPage3(){
+ document.getElementById('page2').classList.remove('active');
+ document.getElementById('page3').classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function turnOnLights(){
+ const room=document.getElementById('page3');
+ room.classList.add('lit');
+ document.getElementById('lightsButton').textContent='The lights are on! ✨';
+ document.getElementById('lightsButton').disabled=true;
+ const next=document.createElement('button'); next.className='btn'; next.style.marginTop='16px'; next.textContent='See the celebration ✨'; next.onclick=function(){document.getElementById('page3').classList.remove('active');document.getElementById('page4').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}; room.appendChild(next);
+}
+
+
+function showBirthdayWish(){
+ const wish=document.getElementById('birthdayWish');
+ wish.style.display='block';
+ document.querySelector('#page4 .bday-btn').textContent='A little wish for you ♡';
+}
+function backToRoom(){
+ document.getElementById('page4').classList.remove('active');
+ document.getElementById('page3').classList.add('active');
+}
+
+
+function showPage5(){
+ document.getElementById('page4').classList.remove('active');
+ document.getElementById('page5').classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToBirthday(){
+ document.getElementById('page5').classList.remove('active');
+ document.getElementById('page4').classList.add('active');
+}
+(function(){
+ const cake=document.getElementById('birthdayCake');
+ if(!cake) return;
+ let startY=null, startX=null;
+ cake.addEventListener('pointerdown',function(e){
+   startY=e.clientY; startX=e.clientX;
+   if(cake.setPointerCapture) cake.setPointerCapture(e.pointerId);
+ });
+ cake.addEventListener('pointerup',function(e){
+   if(startY===null) return;
+   const dy=e.clientY-startY, dx=Math.abs(e.clientX-startX);
+   if(dy>45 && dy>dx*.8){
+     cake.classList.add('cut');
+     document.getElementById('cakeHint').textContent='The first cut is made! ✨';
+     document.getElementById('cakeResult').style.display='block';
+     if(!document.getElementById('wishNextButton')){
+       const next=document.createElement('button');
+       next.id='wishNextButton'; next.className='btn'; next.style.marginTop='8px';
+       next.textContent='Close your eyes… ✨'; next.onclick=function(){
+         document.getElementById('page5').classList.remove('active');
+         document.getElementById('page6').classList.add('active');
+         window.scrollTo({top:0,behavior:'smooth'});
+       };
+       document.getElementById('cakeResult').after(next);
+     }
+   }
+   startY=null;startX=null;
+ });
+})();
+
+
+function makeBirthdayWish(){
+ const reveal=document.getElementById('wishReveal');
+ reveal.style.display='block';
+ document.getElementById('wishButton').textContent='Wish sent to the universe ✨';
+ const next=document.createElement('button');
+ next.className='btn'; next.style.marginTop='12px'; next.textContent='A few memories ♡';
+ next.onclick=showPage7;
+ const reveal=document.getElementById('wishReveal');
+ if(!document.getElementById('memoriesNext')){next.id='memoriesNext';reveal.after(next);}
+}
+function backToCake(){
+ document.getElementById('page6').classList.remove('active');
+ document.getElementById('page5').classList.add('active');
+}
+
+
+function showPage7(){
+ document.getElementById('page6').classList.remove('active');
+ document.getElementById('page7').classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function showMemoryNote(){
+ document.getElementById('memoryNote').style.display='block';
+ document.querySelector('#page7 .bday-btn').textContent='A little note for you ♡';
+ if(!document.getElementById('letterNext')){
+   const next=document.createElement('button');
+   next.id='letterNext'; next.className='btn'; next.style.marginTop='10px';
+   next.textContent='One last thing… 💌'; next.onclick=showPage8;
+   document.getElementById('memoryNote').after(next);
+ }
+}
+function showPage8(){
+ document.getElementById('page7').classList.remove('active');
+ document.getElementById('page8').classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToMemories(){
+ document.getElementById('page8').classList.remove('active');
+ document.getElementById('page7').classList.add('active');
+}
+function backToWish(){
+ document.getElementById('page7').classList.remove('active');
+ document.getElementById('page6').classList.add('active');
+}
+
+
+function showPage9(){
+ document.querySelectorAll('main .page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page9').classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function replayBirthday(){
+ document.querySelectorAll('main .page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page1').classList.add('active');
+ const flap=document.getElementById('flap');
+ if(flap) flap.style.transform='';
+ const memoryNote=document.getElementById('memoryNote');
+ if(memoryNote) memoryNote.style.display='none';
+ const wishReveal=document.getElementById('wishReveal');
+ if(wishReveal) wishReveal.style.display='none';
+ const memoriesNext=document.getElementById('memoriesNext');
+ if(memoriesNext) memoriesNext.remove();
+ const letterNext=document.getElementById('letterNext');
+ if(letterNext) letterNext.remove();
+ const page7Button=document.querySelector('#page7 .bday-btn');
+ if(page7Button) page7Button.textContent='Read your little note ♡';
+ const page4Button=document.querySelector('#page4 .bday-btn');
+ if(page4Button) page4Button.textContent="There's more ♡";
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+</script></body></html>
